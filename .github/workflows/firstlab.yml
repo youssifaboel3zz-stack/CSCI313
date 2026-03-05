@@ -1,0 +1,17 @@
+name: Job Order Example
+
+on: [push]
+
+jobs:
+  job_y:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run first job
+        run: echo "first job is done, It's second job's time now"
+
+  job_x:
+    runs-on: ubuntu-latest
+    needs: job_y
+    steps:
+      - name: Run second job
+        run: echo "second job has been done successfully"
